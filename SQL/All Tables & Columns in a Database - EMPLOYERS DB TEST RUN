@@ -136,7 +136,8 @@ SELECT
 		 when columns_csv like '%MEMBER ID (Assigned In Data Warehouse)%' then 'MEMBER ID (Assigned In Data Warehouse)' 
 		 when columns_csv like '%MEMBER ID%' then 'MEMBER ID' 
 		 when columns_csv like '%Alternate_ID%' then 'Alternate_ID' 
-		 when columns_csv like '%Account_Number%' then 'Account_Number' --Cigna Employees (EMPLOYERS)
+		 when columns_csv like '%Alternate_Member_Identifier%' and table_name  like '%Cigna%' then 'Alternate_Member_Identifier' --Cigna Employees (EMPLOYERS)
+		 when columns_csv like '%Subscriber_Number%' and table_name like '%Ulta%' then 'Subscriber_Number' --Ulta (EMPLOYERS)
 		 --when columns_csv like '%group_reporting_MEMBER_ID%' then 'group_reporting_MEMBER_ID' --WRONG!! BRADLEY NEEDS SUBSCRIBER_ID
 		 when columns_csv like '%MEMBER[_]ID%' 
 				AND TABLE_NAME NOT LIKE '%ARKEMA%'
@@ -264,6 +265,7 @@ SELECT
 		 when columns_csv like '%MEMB[_]PHONE[_]NUMBER1%' then 'MEMB_PHONE_NUMBER1' 
 		 when columns_csv like '%MEMBER PHONE NUMBER%' then 'MEMBER PHONE NUMBER' 
 		 when columns_csv like '%MEMB[_]PHONE[_]NUMBER%' then 'MEMB_PHONE_NUMBER' 
+		 when columns_csv like '%MEMB[_]FIRST[_]PHONE[_]NUMBER%' then 'MEMB_FIRST_PHONE_NUMBER' --Goldman Sachs (EMPLOYERS)
 		 when columns_csv like '%Home[_]Phone[_]Number%' then 'Home_Phone_Number' 
 		 when columns_csv like '%HomeTelephoneNumber%' then 'HomeTelephoneNumber' 
 		 when columns_csv like '%Work[_]Phone[_]Number%' then 'Work_Phone_Number' 
@@ -281,14 +283,17 @@ SELECT
 		 when columns_csv like '%MBR_Phone%' then 'MBR_Phone' 
 		 when columns_csv like '%HomeTelephoneNumber%' then 'HomeTelephoneNumber' 
 		 when columns_csv like '%PrimaryPhone%' then 'PrimaryPhone' --Fairfax County Public Schools (EMPLOYERS)
+		 when columns_csv like '%HomePhone%' then 'HomePhone' --Sage (Employers)
+		 when columns_csv like '%Phone[_]1%' then 'Phone_1' --New Benefit (Employers)
 		 when columns_csv like '%Phone%' then 'Phone' 
 		ELSE 'NULL' END as [Main Phone Identifier]
 	, case 
 		 when columns_csv like '%Home address - street address%' then 'Home address - street address' 
 		 when columns_csv like '%MEMB[_]STREET1%' then 'MEMB_STREET1' 
 		 when columns_csv like '%MEMBerStreetAddress1%' then 'MEMBerStreetAddress1' 
-		 when columns_csv like '%MEMB_Street_Address_1%' then 'MEMB_Street_Address_1' 
-		 when columns_csv like '%MEMB_STREET%' then 'MEMB_STREET' 
+		 when columns_csv like '%MEMB[_]Street[_]Address[_]1%' then 'MEMB_Street_Address_1' 
+		 when columns_csv like '%Street[_]Address[_]1%' then 'Street_Address_1' --Ulta (Employers)
+		 when columns_csv like '%MEMB[_]STREET%' then 'MEMB_STREET' 
 		 when columns_csv like '%MEMBER ADDRESS LINE1%' then 'MEMBER ADDRESS LINE1' -- SAGE
 		 when columns_csv like '%MEMB[_]ADDRESS1%' then 'MEMB_ADDRESS1' 
 		 when columns_csv like '%Mailing[_]Address1%' then 'Mailing_Address1' 
@@ -312,19 +317,20 @@ SELECT
 	, case 
 		 when columns_csv like '%MEMB[_]STREET2%' then 'MEMB_STREET2' 
 		 when columns_csv like '%MEMBerStreetAddress2%' then 'MEMBerStreetAddress2' 
-		 when columns_csv like '%MEMB[_]Street_Address_2%' then 'MEMB_Street_Address_2' 
+		 when columns_csv like '%MEMB[_]Street[_]Address[_]2%' then 'MEMB_Street_Address_2' 
+		 when columns_csv like '%Street[_]Address[_]2%' then 'Street_Address_2' --Ulta
 		 when columns_csv like '%ADDRESS[_]2%' then 'ADDRESS_2' 
 		 when columns_csv like '%MEMBER ADDRESS LINE2%' then 'MEMBER ADDRESS LINE2' -- SAGE
 		 when columns_csv like '%MEMB[_]ADDRESS2%' then 'MEMB_ADDRESS2' 
 		 when columns_csv like '%MEMBER[_]ADDRESS2%' then 'MEMBER_ADDRESS2' 
 		 when columns_csv like '%HomeAddress2%' then 'HomeAddress2' --Fairfax County Public Schools FCPS (Employers)
+		 when columns_csv like '%Mailing[_]Address2%' then 'Mailing_Address2' 
 		 when columns_csv like '%Address2%' then 'Address2' 
 		 when columns_csv like '%MailAddressLine2%' then 'MailAddressLine2' --Cambia 
 		 when columns_csv like '%Address Line2%' then 'Address Line2'--iHeart Meritain 
 		 when columns_csv like '%Address_Line2%' then 'Address_Line2'--Isuzu
 		 when columns_csv like '%Address Line 2%' then 'Address Line 2' 
 		 when columns_csv like '%Address_Line_2%' then 'Address_Line_2' --Orion
-		 when columns_csv like '%Mailing[_]Address2%' then 'Mailing_Address2' 
 		 when columns_csv like '%SUBADR2%' then 'SUBADR2' --uCali
 		 when columns_csv like '%MEM_STR_ADDR_LN_2%' then 'MEM_STR_ADDR_LN_2' --Walgreens
 			 when columns_csv like '%MEMB[_]STREET[_]2%' then 'MEMB_STREET_2' --Cigna Employees (EMPLOYERS)
@@ -397,6 +403,7 @@ SELECT
 		 when columns_csv like '%MEM[_]DOB%' then 'MEM_DOB' 
 		 when columns_csv like '%MEMBER[_]DOB%' then 'MEMBER_DOB' 
 		 when columns_csv like '%MEMBERS_DOB%' then 'MEMBERS_DOB' 
+		 when columns_csv like '%MEMB[_]DATE[_]OF[_]BIRTH%' then 'MEMB_DATE_OF_BIRTH' 
 		 when columns_csv like '%DATE[_]OF[_]BIRTH%' then 'DATE_OF_BIRTH' 
 		 when columns_csv like '%MEMBER DATE OF BIRTH%' then 'MEMBER DATE OF BIRTH' 
 		 when columns_csv like '%DATE OF BIRTH%' then 'DATE OF BIRTH' 
@@ -428,6 +435,7 @@ SELECT
 		when columns_csv like '%EFFSTARTDATE%' then 'EFFSTARTDATE' 
 		when columns_csv like '%Benefit[_]Begin[_]Date%' then 'Benefit_Begin_Date' 
 		when columns_csv like '%Benefit[_]Start[_]Date%' then 'Start_Date' 
+		when columns_csv like '%Coverage[_]Start[_]Date%' then 'Coverage_Start_Date' --Ulta
 		when columns_csv like '%Start[_]Date%' then 'Start_Date' 
 		when columns_csv like '%ACTSTDT%' then 'ACTSTDT' 
 		when columns_csv like '%StructureEffectiveDate%' then 'StructureEffectiveDate' 
@@ -458,6 +466,7 @@ SELECT
 		when columns_csv like '%Medical Termination Date%' then 'Medical Termination Date' 
 		when columns_csv like '%EFFENDDATE%' then 'EFFENDDATE' 
 		when columns_csv like '%Benefit[_]End[_]Date%' then 'Benefit_End_Date' 
+		when columns_csv like '%Coverage[_]End[_]Date%' then 'Coverage_End_Date' --Ulta
 		when columns_csv like '%End[_]Date%' then 'End_Date' 
 		when columns_csv like '%ACTENDDT%' then 'ACTENDDT' 
 		when columns_csv like '%StructureCancelDate%' then 'StructureCancelDate' 
@@ -494,10 +503,12 @@ SELECT
 		when columns_csv like '%MBR_Gender%' then 'MBR_Gender'
 		when columns_csv like '%dEPENDENT_Gender%' then 'Dependent_Gender'
 		when columns_csv like '%GenderCode%' then 'GenderCode' --Fairfax County Public Schools (EMPLOYERS)
+		when columns_csv like '%Gender[_]Code%' then 'Gender_Code' --MSK Aetna (EMPLOYERS)
 		when columns_csv like '%Gender%' then 'Gender'
 		when columns_csv like '%Members[_]Sex%' then 'Members_Sex'
 		when columns_csv like '%MBRSEX%' then 'MBRSEX'
 		when columns_csv like '%Memb_Sex%' then 'Memb_Sex' --Cigna Employees (EMPLOYERS)
+		when columns_csv like '%Sex_Code%' then 'Sex_Code' --Ulta
 		when columns_csv like '%sex%' then 'Sex'
 		when columns_csv like '%MEM_GNDR_CD%' then 'MEM_GNDR_CD' --Walgreens (EMPLOYERS)
 		ELSE 'NULL' END as [Gender Identifier] 
@@ -540,10 +551,21 @@ Select  'WITH FULL TABLE NAME & columns_csv' '#Table_with_ID_Info';
 	, t.*
 FROM #Table_with_ID_Info t
 JOIN  [WorkBench].[dbo].[Eligibility_Table_Names_by_Client_RAW_Employers] e
-	on t.table_name = concat('[',e.table_name,']')
+	on t.table_name = concat('[',
+		e.table_name,']')
 JOIN #schema_summary s
-	on t.table_name =  concat('[',s.table_name,']')
-where [Relationship IDentifier]  like '%Relationship%'
+	on t.table_name =  concat('[',
+		s.table_name,']')
+where 
+--[Start Date Identifier] = 'Start_Date'
+--[Street Address Identifier] = 'Address_1'
+--[Member Identifier] = 'Account_Number'
+--
+[Gender Identifier] = 'Sex'
+--
+--[Main Phone Identifier]  = 'Phone'
+
+--where [Relationship IDentifier]  like '%Relationship%'
 --and contract = 'Cigna'
 
 ;
@@ -671,7 +693,7 @@ order by [Contract]
 select '' '[WorkBench].[dbo].[Eligibility_Table_Identifiers_RAW_EMPLOYERS]';
 select * 
 FROM [WorkBench].[dbo].[Eligibility_Table_Identifiers_RAW_EMPLOYERS]
-where [Member IDentifier]  = 'Member_ID'
+where [Main Phone Identifier]  = 'Phone_Number'
 order by [Contract]
 ;
 
